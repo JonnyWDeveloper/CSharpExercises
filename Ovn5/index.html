@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122b27">
+  <title>The Wacky Garage</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">G.</span><span>THE WACKY<br>GARAGE</span></div>
+    <span class="top-note">A LITTLE SPACE FOR EVERY VEHICLE</span>
+    <span class="local-badge"><span></span> SAVED IN THIS BROWSER</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">YOUR GARAGE, AT A GLANCE</p>
+        <h1>Welcome to<br><em>the garage.</em></h1>
+        <p class="intro-copy">A home for everything from two wheels to four engines. Keep track of what's parked, find a vehicle, or make room for something new.</p>
+      </div>
+      <div class="capacity-card">
+        <div class="capacity-heading"><span>GARAGE CAPACITY</span><span class="capacity-icon">↗</span></div>
+        <div class="capacity-number"><strong id="parked-count">0</strong><span> / <span id="capacity-count">20</span></span></div>
+        <div class="progress"><div id="capacity-progress"></div></div>
+        <div class="capacity-footer"><span id="spaces-left">20 spaces available</span><button class="text-button" id="configure-button" type="button">Configure →</button></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Vehicle counts" id="stats"></section>
+
+    <section class="workspace">
+      <div class="inventory">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE INVENTORY</p><h2>Parked vehicles <span id="result-count">0</span></h2></div>
+          <button type="button" class="button button-outline" id="seed-button">↻ &nbsp; Load sample vehicles</button>
+        </div>
+        <div class="filters">
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><span class="sr-only">Search vehicles</span><input id="search" type="search" placeholder="Search registration or property..."></label>
+          <label><span class="sr-only">Filter vehicle type</span><select id="type-filter"><option value="">All vehicle types</option><option>Airplane</option><option>Boat</option><option>Bus</option><option>Car</option><option>Motorcycle</option></select></label>
+        </div>
+        <p class="inventory-hint">Search by registration, color, wheels, or a vehicle's specific property.</p>
+        <div id="vehicle-list" class="vehicle-list"></div>
+      </div>
+
+      <aside class="form-card" id="park">
+        <p class="eyebrow">A NEW ARRIVAL</p>
+        <h2>Park a vehicle</h2>
+        <p class="form-intro">There's always room for one more. Fill in the details below.</p>
+        <form id="vehicle-form">
+          <label>Vehicle type<select name="type" id="vehicle-type" required><option>Car</option><option>Motorcycle</option><option>Bus</option><option>Boat</option><option>Airplane</option></select></label>
+          <label>Registration number<input name="registration" placeholder="e.g. ABC123" maxlength="6" required autocomplete="off"></label>
+          <div class="form-row">
+            <label>Color<select name="color" required><option>Black</option><option>Blue</option><option>DarkBlue</option><option>Gray</option><option>Green</option><option>Red</option><option>Yellow</option><option>White</option></select></label>
+            <label>Wheels<input name="wheels" type="number" min="0" max="2147483647" step="1" value="4" required></label>
+          </div>
+          <label id="detail-label">Brand<input name="detail" id="vehicle-detail" placeholder="e.g. Volvo" required></label>
+          <label id="fuel-label">Fuel<select name="fuel"><option>Biogas</option><option>Diesel</option><option>Ethanol</option><option>Electricity</option><option>HVO100</option><option>Petrol</option></select></label>
+          <button class="button button-primary" type="submit">Park vehicle <span>→</span></button>
+        </form>
+      </aside>
+    </section>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+  </main>
+  <footer><span>THE WACKY GARAGE <span class="footer-dot">●</span> BANANA HILLS, CALIFORNIA</span><span>Made for all kinds of journeys.</span></footer>
+
+  <dialog id="capacity-dialog">
+    <form id="capacity-form">
+      <p class="eyebrow">GARAGE SETTINGS</p>
+      <h2>Create a garage</h2>
+      <p>Creating a garage clears the current inventory.</p>
+      <label>Number of parking spaces<input name="capacity" type="number" min="1" max="2147483647" step="1" required></label>
+      <div class="dialog-actions"><button type="button" class="button button-outline" id="cancel-capacity">Cancel</button><button type="submit" class="button button-primary">Create garage</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
