@@ -40,21 +40,30 @@ function run(action) {
   try { action(); } catch (error) { message(error.message, true); }
 }
 
+function vehicleIcon(type, className) {
+  const wrapper = document.createElement("span");
+  wrapper.className = className;
+  wrapper.setAttribute("aria-hidden", "true");
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", `#icon-${type.toLowerCase()}`);
+  svg.append(use);
+  wrapper.append(svg);
+  return wrapper;
+}
+
 function render() {
   const count = garage.vehicles.length;
   $("#parked-count").textContent = count;
   $("#capacity-count").textContent = garage.capacity;
   $("#spaces-left").textContent = `${garage.capacity - count} spaces available`;
   $("#capacity-progress").style.width = `${count / garage.capacity * 100}%`;
-  const symbols = { Airplane: "✈", Boat: "⛵", Bus: "▣", Car: "▰", Motorcycle: "◉" };
   const stats = $("#stats");
   stats.replaceChildren();
   for (const type of TYPES) {
     const item = document.createElement("div");
     item.className = "stat";
-    const icon = document.createElement("span");
-    icon.className = "stat-icon";
-    icon.textContent = symbols[type];
+    const icon = vehicleIcon(type, "stat-icon");
     const label = document.createElement("span");
     label.className = "stat-label";
     label.textContent = type === "Bus" ? "BUSES" : `${type.toUpperCase()}S`;
@@ -77,9 +86,7 @@ function render() {
   for (const vehicle of results) {
     const row = document.createElement("article");
     row.className = "vehicle";
-    const icon = document.createElement("span");
-    icon.className = "vehicle-icon";
-    icon.textContent = symbols[vehicle.type];
+    const icon = vehicleIcon(vehicle.type, "vehicle-icon");
     const details = document.createElement("div");
     details.className = "vehicle-details";
     const name = document.createElement("strong");

@@ -33,6 +33,8 @@ h1 em{color:#819c79;font-weight:400}
 .stat{padding:22px;display:flex;align-items:center;gap:12px;border-right:1px solid #edf0ea}
 .stat:last-child{border:0}
 .stat-icon,.vehicle-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;background:#edf3e9;color:#698b69;border-radius:5px;font-size:19px}
+.icon-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.stat-icon svg,.vehicle-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .stat-label{color:#849487;font-size:9px;letter-spacing:.1em}
 .stat strong{margin-left:auto;font:23px "DM Serif Display",Georgia,serif}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:50px;align-items:start}
