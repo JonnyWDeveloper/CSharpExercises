@@ -9,7 +9,7 @@ A collection of C# and .NET fundamentals exercises, including a garage project. 
 
 ## Ovn1: Employee Register
 
-The browser version is a static HTML, CSS and JavaScript adaptation of the Ovn1 console employee register. Add employees with a name, currency and monthly salary to see the register. Like the console program, the list exists only for the current session and is cleared on reload.
+The browser version is a static HTML, CSS and JavaScript adaptation of the Ovn1 console employee register. Follow the console-style prompts to add employees with a name, currency and monthly salary. Like the console program, the list exists only for the current session and is cleared on reload.
 
 To run locally, serve the repository with a static server, for example `python3 -m http.server` from the repository root, then visit `http://localhost:8000/Ovn1/`. Run the register logic tests with `node --test Ovn1/register.test.mjs` (Node.js 18 or later).
 

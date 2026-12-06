@@ -3,58 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172d29">
-  <title>Employee Register</title>
+  <meta name="theme-color" content="#111111">
+  <title>Employee Register | Console</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="../"><span class="brand-mark">R.</span><span>RESTAURANG<br>EMPLOYEE REGISTER</span></a>
-    <span class="top-note">A C# EXERCISE, IN THE BROWSER</span>
-  </header>
-
   <main>
-    <section class="intro">
-      <div>
-        <p class="eyebrow">OVN1 / EMPLOYEE REGISTER</p>
-        <h1>Good people.<br><em>All in one place.</em></h1>
-        <p class="intro-copy">A simple register for your team. Add an employee and their monthly salary to see the list grow.</p>
+    <div class="page-heading">
+      <a href="../">← C# Exercises</a>
+      <span>OVN1 / EMPLOYEE REGISTER</span>
+    </div>
+    <section class="terminal" aria-label="Employee register console">
+      <div class="titlebar">
+        <span class="terminal-icon" aria-hidden="true">&gt;_</span>
+        <span>Restaurang.exe</span>
+        <span class="window-controls" aria-hidden="true">─ &nbsp; □ &nbsp; ×</span>
       </div>
-      <div class="summary">
-        <span class="summary-label">YOUR TEAM</span>
-        <div><strong id="employee-count">0</strong><span class="summary-icon" aria-hidden="true">↗</span></div>
-        <span id="count-label">employees in the register</span>
-      </div>
-    </section>
-
-    <section class="workspace">
-      <div class="list-section">
-        <div class="section-heading">
-          <div><p class="eyebrow">THE REGISTER</p><h2>Employees <span id="list-count">0</span></h2></div>
-          <span class="heading-note">MONTHLY SALARY</span>
-        </div>
-        <div id="employee-list" class="employee-list">
-          <div class="empty"><span aria-hidden="true">✳</span><strong>No employees yet.</strong><p>Add your first team member using the form.</p></div>
-        </div>
-        <p class="session-note">This register lasts for this page session. Reloading clears the list, just like restarting the console program.</p>
-      </div>
-
-      <aside class="form-card">
-        <p class="eyebrow">A NEW TEAM MEMBER</p>
-        <h2>Add an employee</h2>
-        <p class="form-intro">Enter their name and monthly salary below.</p>
-        <form id="employee-form">
-          <label>First name<input name="firstName" autocomplete="given-name" placeholder="e.g. Alex"></label>
-          <label>Last name<input name="lastName" autocomplete="family-name" placeholder="e.g. Andersson"></label>
-          <label>Currency<input name="currency" placeholder="e.g. SEK or USD" autocomplete="off" aria-describedby="currency-hint"><span class="field-hint" id="currency-hint">Any currency, such as SEK, USD or GBP.</span></label>
-          <label>Monthly salary<input name="salary" inputmode="numeric" placeholder="e.g. 30000" required aria-describedby="salary-hint"><span class="field-hint" id="salary-hint">Enter a whole number.</span></label>
-          <p id="message" class="message" role="status" aria-live="polite"></p>
-          <button type="submit">Add employee <span aria-hidden="true">→</span></button>
+      <div class="screen" id="screen">
+        <div id="output" role="log" aria-live="polite" aria-label="Console output"></div>
+        <form id="console-form">
+          <label class="sr-only" for="console-input" id="input-label">Firstname</label>
+          <div class="input-line"><span aria-hidden="true">&gt;</span><input id="console-input" autocomplete="off" spellcheck="false"><button type="submit">Enter ↵</button></div>
+          <p id="error" role="alert"></p>
         </form>
-      </aside>
+      </div>
     </section>
+    <p class="note">Enter a value at each prompt. The register is cleared when you reload this page, just like restarting the console program.</p>
   </main>
-  <footer><span>RESTAURANG <span aria-hidden="true">●</span> EMPLOYEE REGISTER</span><span>A little exercise in keeping things organized.</span></footer>
 </body>
 </html>
